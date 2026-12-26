@@ -4,12 +4,15 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { useQuery } from '@tanstack/react-query';
-import { Minus, PackageSearch, Plus, ShieldCheck, ShoppingCart, Store, Truck } from 'lucide-react';
+import { Minus, Plus, ShieldCheck, ShoppingCart, Store, Truck } from 'lucide-react';
 import api, { getErrorMessage } from '@/lib/api';
 import { useAddToCart } from '@/hooks/useAddToCart';
 import { discountPercent, finalPrice, formatPrice, stockStatus } from '@/lib/format';
 import ProductCard from '@/components/shared/ProductCard';
 import EmptyState from '@/components/shared/EmptyState';
+import RatingStars from '@/components/shared/RatingStars';
+import WishlistButton from '@/components/shared/WishlistButton';
+import ProductReviews from '@/components/shop/ProductReviews';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -79,9 +82,16 @@ export default function ProductDetails() {
           <div>
             <Link href={`/shop?category=${p.category.slug}`} className="text-sm font-semibold uppercase tracking-wider text-primary">{p.category.icon} {p.category.name}</Link>
             <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{p.name}</h1>
-            <Link href={`/shop?store=${p.store._id}`} className="mt-2 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary">
-              <Store className="h-4 w-4" /> Sold by {p.store.name}
-            </Link>
+            <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+              <Link href={`/shop?store=${p.store._id}`} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary">
+                <Store className="h-4 w-4" /> Sold by {p.store.name}
+              </Link>
+              {p.ratingCount > 0 && (
+                <a href="#reviews" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary">
+                  <RatingStars value={p.ratingAvg} className="h-4 w-4" /> {p.ratingAvg} ({p.ratingCount} reviews)
+                </a>
+              )}
+            </div>
 
             <div className="mt-5 flex items-baseline gap-3">
               <span className="text-3xl font-bold text-primary">{formatPrice(price)}</span>
@@ -92,7 +102,7 @@ export default function ProductDetails() {
 
             {p.description && <p className="mt-5 leading-relaxed text-muted-foreground">{p.description}</p>}
 
-            <div className="mt-6 flex flex-wrap items-center gap-4">
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <div className="flex items-center rounded-lg border">
                 <Button variant="ghost" size="icon" disabled={out || qty <= 1} onClick={() => setQty((q) => q - 1)} aria-label="Decrease quantity"><Minus className="h-4 w-4" /></Button>
                 <span className="w-10 text-center font-semibold" aria-live="polite">{qty}</span>
@@ -101,6 +111,7 @@ export default function ProductDetails() {
               <Button size="lg" className="flex-1 sm:flex-none" disabled={out} onClick={() => addToCart(p, qty)}>
                 <ShoppingCart className="mr-2 h-5 w-5" /> {out ? 'Out of stock' : 'Add to Cart'}
               </Button>
+              <WishlistButton productId={p._id} label />
             </div>
 
             <div className="mt-8 grid gap-3 rounded-2xl bg-muted/60 p-4 text-sm sm:grid-cols-2">
@@ -109,6 +120,10 @@ export default function ProductDetails() {
             </div>
           </div>
         </div>
+      </div>
+
+      <div id="reviews" className="scroll-mt-24">
+        <ProductReviews productId={p._id} />
       </div>
 
       {related.length > 0 && (
