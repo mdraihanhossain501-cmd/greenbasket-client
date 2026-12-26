@@ -1,11 +1,11 @@
 import PageHeader from '@/components/dashboard/PageHeader';
-import WelcomeCard from '@/components/dashboard/WelcomeCard';
+import AdminOverview from '@/components/dashboard/AdminOverview';
 
-export default function AdminOverview() {
+export default function AdminDashboardPage() {
   return (
     <>
-      <PageHeader title="Overview" description="A summary of your GreenBasket activity." />
-      <WelcomeCard />
+      <PageHeader title="Overview" description="Everything happening across GreenBasket." />
+      <AdminOverview />
     </>
   );
 }

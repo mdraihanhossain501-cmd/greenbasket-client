@@ -1,11 +1,14 @@
 import PageHeader from '@/components/dashboard/PageHeader';
-import WelcomeCard from '@/components/dashboard/WelcomeCard';
+import StoreGate from '@/components/dashboard/StoreGate';
+import ManagerOverview from '@/components/dashboard/ManagerOverview';
 
-export default function ManagerOverview() {
+export default function ManagerDashboardPage() {
   return (
     <>
-      <PageHeader title="Overview" description="A summary of your GreenBasket activity." />
-      <WelcomeCard />
+      <PageHeader title="Overview" description="How your store is performing." />
+      <StoreGate>
+        <ManagerOverview />
+      </StoreGate>
     </>
   );
 }
