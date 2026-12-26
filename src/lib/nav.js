@@ -1,10 +1,11 @@
-import { ClipboardList, Landmark, LayoutDashboard, PackagePlus, ShoppingCart, Store, User, Users } from 'lucide-react';
+import { ClipboardList, Heart, Landmark, LayoutDashboard, PackagePlus, ShoppingCart, Store, User, Users } from 'lucide-react';
 
 export const DASHBOARD_NAV = {
   customer: [
     { label: 'Overview', href: '/dashboard/customer', icon: LayoutDashboard },
     { label: 'My Cart', href: '/cart', icon: ShoppingCart },
     { label: 'My Orders', href: '/dashboard/customer/orders', icon: ClipboardList },
+    { label: 'Wishlist', href: '/dashboard/customer/wishlist', icon: Heart },
     { label: 'Profile', href: '/dashboard/customer/profile', icon: User },
   ],
   manager: [
