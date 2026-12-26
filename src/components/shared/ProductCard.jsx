@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ShoppingCart } from 'lucide-react';
 import { discountPercent, finalPrice, formatPrice, stockStatus } from '@/lib/format';
+import RatingStars from '@/components/shared/RatingStars';
+import WishlistButton from '@/components/shared/WishlistButton';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -29,6 +31,7 @@ export default function ProductCard({ product: p, onAddToCart }) {
             {percent}% OFF
           </span>
         )}
+        <WishlistButton productId={p._id} className="absolute right-2 top-2 z-10" />
       </div>
 
       <div className="flex flex-1 flex-col gap-1.5 p-3 sm:p-4">
@@ -37,6 +40,11 @@ export default function ProductCard({ product: p, onAddToCart }) {
           {p.name}
         </Link>
         <p className="text-xs text-muted-foreground">{p.unit}</p>
+        {p.ratingCount > 0 && (
+          <p className="flex items-center gap-1 text-xs text-muted-foreground">
+            <RatingStars value={p.ratingAvg} /> {p.ratingAvg} ({p.ratingCount})
+          </p>
+        )}
         <span className={`w-fit rounded-full px-2 py-0.5 text-[11px] font-medium ${status.className}`}>{status.label}</span>
 
         <div className="mt-auto flex items-baseline gap-2 pt-2">
