@@ -13,7 +13,7 @@ export default function OffersSection() {
   const { data, isLoading } = useQuery({
     queryKey: ['offer-products'],
     staleTime: 60_000,
-    queryFn: async () => toList((await api.get('/products/offers')).data, 'products'),
+    queryFn: async () => toList((await api.get('/products/offers')).data, 'items'),
   });
   const offers = (data ?? []).slice(0, 4);
 

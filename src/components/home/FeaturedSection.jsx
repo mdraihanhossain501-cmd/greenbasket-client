@@ -16,7 +16,7 @@ export default function FeaturedSection() {
   const { data, isLoading, isError, refetch } = useQuery({
     queryKey: ['featured-products'],
     staleTime: 60_000,
-    queryFn: async () => toList((await api.get('/products/featured')).data, 'products'),
+    queryFn: async () => toList((await api.get('/products/featured')).data, 'items'),
   });
   const products = data ?? [];
 
