@@ -24,7 +24,7 @@ export default function CategoriesSection() {
           : categories.map((c, i) => (
               <Reveal key={c._id} delay={(i % 6) * 0.04} y={16}>
                 <Link
-                  href={`/shop?category=${c._id}`}
+                  href={`/shop?category=${c.slug}`}
                   className={`group relative flex h-36 flex-col items-center justify-center gap-3 overflow-hidden rounded-3xl border border-transparent text-center transition duration-300 hover:-translate-y-1.5 hover:border-primary/40 hover:shadow-lg ${TINTS[i % TINTS.length]}`}
                 >
                   <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-3xl shadow-sm transition-transform duration-300 group-hover:scale-110">{c.icon}</span>
