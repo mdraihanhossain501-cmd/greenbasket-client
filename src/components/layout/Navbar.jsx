@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { LayoutDashboard, Leaf, LogOut, Menu, Package } from 'lucide-react';
@@ -29,6 +29,14 @@ export default function Navbar() {
   const router = useRouter();
   const { user, loading, logout } = useAuth();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const isCustomer = user?.role === 'customer';
   const dashboard = user ? `/dashboard/${user.role}` : '/login';
@@ -45,7 +53,7 @@ export default function Navbar() {
     `rounded-full px-4 py-2 text-sm font-medium transition ${isActive(href) ? 'bg-primary/10 text-primary' : 'text-foreground/80 hover:bg-muted'}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
+    <header className={`sticky top-0 z-40 border-b backdrop-blur transition-shadow ${scrolled ? 'bg-background/95 shadow-md' : 'bg-background/80'}`}>
       <div className="container mx-auto flex h-16 items-center justify-between gap-4 px-4">
         <Link href="/" className="flex items-center gap-2.5">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">

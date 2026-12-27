@@ -32,7 +32,7 @@ const link = 'text-sm text-muted-foreground transition hover:text-primary';
 
 export default function Footer() {
   return (
-    <footer className="mt-16 border-t bg-card">
+    <footer className="mt-16 border-t bg-gradient-to-b from-card to-secondary/40">
       <div className="container mx-auto grid gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="flex items-center gap-2.5">
@@ -75,7 +75,7 @@ export default function Footer() {
       <div className="border-t">
         <div className="container mx-auto flex flex-col items-center justify-between gap-2 px-4 py-5 text-xs text-muted-foreground sm:flex-row">
           <p>© {new Date().getFullYear()} GreenBasket. All rights reserved.</p>
-          <p>Fresh groceries, fair prices.</p>
+          <p>Pay online with SSLCommerz or choose cash on delivery.</p>
         </div>
       </div>
     </footer>

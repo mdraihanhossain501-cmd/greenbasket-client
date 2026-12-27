@@ -158,3 +158,15 @@
 h1, h2, h3, h4 {
   font-family: var(--font-heading);
 }
+
+/* polish */
+html { scroll-behavior: smooth; }
+::selection { background: oklch(0.52 0.14 150 / 0.2); }
+h1, h2, h3 { text-wrap: balance; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: oklch(0.52 0.14 150 / 0.35); border-radius: 999px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: oklch(0.52 0.14 150 / 0.6); background-clip: content-box; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
