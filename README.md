@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# GreenBasket - Smart Grocery Marketplace (Client)
 
-## Getting Started
+GreenBasket is a multi-store grocery marketplace and delivery system. Customers shop from many local stores in one cart, store managers run their own store and orders, and admins oversee the whole platform.
 
-First, run the development server:
+- Live site: https://greenbasket-client-opal.vercel.app
+- Server repository: https://github.com/mdraihanhossain501-cmd/greenbasket-server
+- Client repository: https://github.com/mdraihanhossain501-cmd/greenbasket-client
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Demo accounts
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@greenbasket.com | Admin123 |
+| Store Manager | manager@greenbasket.com | Manager123 |
+| Customer | customer@greenbasket.com | Customer123 |
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Key features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Public site: responsive navbar and footer, 3-slide animated hero, featured products, special offers, why choose us, how it works, popular stores and FAQ
+- Shop: search, category, store, price, stock and on-sale filters, sorting, server-side pagination, product details with ratings, reviews and related items
+- Authentication: email and password plus Google sign-in, custom JWT in an httpOnly cookie, role-based dashboards, private routes that survive a page reload
+- Customer: cart across stores, one order per store, Cash on Delivery or online payment (SSLCommerz), order tracking, wishlist, profile and password change
+- Store manager: store setup, product management with image upload, order workflow (confirm, process, out for delivery, delivered), sales charts
+- Admin: users, stores, orders and transactions management with platform-wide charts
+- AI shopping assistant: Gemini-powered chat that recommends products, with loading state, error handling and usage-limit handling (the API key lives only on the server)
+- Polished UX: loading screen, skeleton loaders, empty states, custom 404 page, unexpected-error page, subtle Framer Motion animations
 
-## Learn More
+## Tech stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js (App Router), React, Tailwind CSS, shadcn/ui, TanStack React Query, react-hook-form, Framer Motion, Recharts, Axios.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+    git clone https://github.com/mdraihanhossain501-cmd/greenbasket-client.git
+    cd greenbasket-client
+    npm install
+    cp .env.example .env.local
+    npm run dev
 
-## Deploy on Vercel
+Open http://localhost:3000. The server must be running (see the server repository).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Environment variables
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Name | Purpose |
+| --- | --- |
+| API_URL | Base URL of the GreenBasket server. Requests to /api are proxied to it |
+| NEXT_PUBLIC_GOOGLE_CLIENT_ID | Google OAuth web client id used for Google sign-in |
+
+## npm packages
+
+### Dependencies
+
+- @react-oauth/google ^0.13.5
+- @tanstack/react-query ^5.108.9
+- axios ^1.23.0
+- class-variance-authority ^0.7.1
+- cn ^0.5.2
+- framer-motion ^15.0.3
+- lucide-react ^1.96.0
+- next 16.5.3
+- radix-ui ^1.9.1
+- react 19.3.1
+- react-dom 19.3.1
+- react-hook-form ^7.94.0
+- react-icons ^5.7.0
+- recharts ^3.11.3
+- shadcn ^4.24.1
+- sonner ^2.0.8
+- tw-animate-css ^1.5.0
+
+### Dev dependencies
+
+- @tailwindcss/turbopack 4.3.3
+- eslint ^10
+- eslint-config-next 16.5.3
+- tailwindcss 4.3.3
+
