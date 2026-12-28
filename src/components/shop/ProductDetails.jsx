@@ -61,6 +61,7 @@ export default function ProductDetails() {
   const percent = discountPercent(p);
   const status = stockStatus(p);
   const out = p.stock <= 0;
+  const isPh = String(p.image || "").includes("placehold.co");
   const maxQty = Math.max(Math.min(p.stock, 20), 1);
 
   return (
@@ -74,7 +75,13 @@ export default function ProductDetails() {
         </nav>
 
         <div className="grid gap-10 md:grid-cols-2">
-          <div className="relative aspect-square overflow-hidden rounded-2xl border bg-muted">
+          <div className="relative aspect-square overflow-hidden rounded-3xl border bg-muted shadow-sm md:sticky md:top-24 md:self-start">
+            {isPh && (
+              <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-emerald-50 via-lime-50 to-emerald-100">
+                <span className="text-8xl">{p.category.icon}</span>
+                <span className="text-sm font-medium text-muted-foreground">{p.category.name}</span>
+              </div>
+            )}
             <Image src={p.image} alt={p.name} fill priority sizes="(max-width: 768px) 100vw, 50vw" className={`object-cover ${out ? 'opacity-60' : ''}`} />
             {percent > 0 && <span className="absolute left-4 top-4 rounded-full bg-destructive px-3 py-1 text-sm font-bold text-white">{percent}% OFF</span>}
           </div>
@@ -114,7 +121,7 @@ export default function ProductDetails() {
               <WishlistButton productId={p._id} label />
             </div>
 
-            <div className="mt-8 grid gap-3 rounded-2xl bg-muted/60 p-4 text-sm sm:grid-cols-2">
+            <div className="mt-8 grid gap-3 rounded-2xl border bg-gradient-to-br from-emerald-50 to-lime-50 p-4 text-sm sm:grid-cols-2">
               <p className="flex items-center gap-2"><Truck className="h-5 w-5 text-primary" /> Free delivery on store orders over ৳1000</p>
               <p className="flex items-center gap-2"><ShieldCheck className="h-5 w-5 text-primary" /> Cash on delivery or secure online payment</p>
             </div>
