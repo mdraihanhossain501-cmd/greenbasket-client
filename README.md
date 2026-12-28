@@ -75,3 +75,13 @@ Open http://localhost:3000. The server must be running (see the server repositor
 - eslint-config-next 16.5.3
 - tailwindcss 4.3.3
 
+
+## Design and UX
+
+- Home page with a three-slide hero, trust bar, category tiles, featured products, special offers, live platform stats, how-it-works, store directory, FAQ and seller call to action.
+- Announcement bar, scroll-aware header, back-to-top button and page fade-in transitions.
+- Product cards with tinted category placeholder art when a product has no photo.
+- Two-column Login and Register layout with a branded panel, demo account buttons and Google sign-in.
+- Shop page with a banner, search, category, store and price filters, sorting and pagination.
+- Role dashboards with gradient stat cards, charts, a gradient sidebar and clear page headers.
+- Loading skeletons, empty states, a custom 404 page and an error page across the site.
