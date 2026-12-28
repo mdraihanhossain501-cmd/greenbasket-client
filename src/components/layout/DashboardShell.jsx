@@ -23,13 +23,13 @@ function SidebarBody({ role, onNavigate }) {
   };
 
   const item = (active) =>
-    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-primary text-primary-foreground' : 'text-foreground/80 hover:bg-muted'}`;
+    `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition ${active ? 'bg-gradient-to-r from-primary to-emerald-700 text-primary-foreground shadow-sm' : 'text-foreground/80 hover:bg-primary/10 hover:text-primary'}`;
 
   return (
     <div className="flex h-full flex-col">
       <div className="px-5 pb-4 pt-5">
         <Link href="/" onClick={onNavigate} className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"><Leaf className="h-5 w-5" /></span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-emerald-700 text-primary-foreground shadow-sm"><Leaf className="h-5 w-5" /></span>
           <span className="font-heading text-xl font-bold">Green<span className="text-primary">Basket</span></span>
         </Link>
         <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">{role} dashboard</p>
@@ -58,7 +58,7 @@ export default function DashboardShell({ role, children }) {
 
   return (
     <div className="flex min-h-screen bg-background">
-      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r bg-card print:hidden lg:block">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 border-r bg-gradient-to-b from-card to-emerald-50/60 print:hidden lg:block">
         <SidebarBody role={role} />
       </aside>
 
@@ -89,7 +89,7 @@ export default function DashboardShell({ role, children }) {
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-8">{children}</main>
+        <main className="flex-1 bg-muted/30 p-4 sm:p-8">{children}</main>
       </div>
     </div>
   );

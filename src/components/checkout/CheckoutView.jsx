@@ -107,7 +107,7 @@ export default function CheckoutView() {
 
       <form onSubmit={handleSubmit((v) => mutation.mutate(v))} noValidate className="grid items-start gap-8 lg:grid-cols-[1fr_360px]">
         <div className="space-y-6">
-          <section className="rounded-2xl border bg-card p-5 sm:p-6">
+          <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
             <h2 className="mb-4 font-heading text-lg font-semibold">Delivery details</h2>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
@@ -139,7 +139,7 @@ export default function CheckoutView() {
             </div>
           </section>
 
-          <section className="rounded-2xl border bg-card p-5 sm:p-6">
+          <section className="rounded-3xl border bg-card p-5 shadow-sm sm:p-6">
             <h2 className="mb-4 font-heading text-lg font-semibold">Payment method</h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <label className={radioCard}>
@@ -160,7 +160,7 @@ export default function CheckoutView() {
           </section>
         </div>
 
-        <aside className="rounded-2xl border bg-card p-5 lg:sticky lg:top-24">
+        <aside className="rounded-3xl border bg-card p-5 shadow-md lg:sticky lg:top-24">
           <h2 className="font-heading text-lg font-semibold">Order summary</h2>
           <div className="mt-4 space-y-4">
             {groups.map((g) => (

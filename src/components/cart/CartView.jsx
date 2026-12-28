@@ -78,7 +78,12 @@ export default function CartView() {
   return (
     <div className="container mx-auto px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
-        <h1 className="text-3xl font-bold">Your cart</h1>
+        <div>
+          <h1 className="font-heading text-3xl font-bold">Your cart</h1>
+          <p className="mt-1 text-sm text-muted-foreground">
+            {items.length} {items.length === 1 ? "item" : "items"} from {groups.length} {groups.length === 1 ? "store" : "stores"}
+          </p>
+        </div>
         <Button variant="ghost" size="sm" disabled={busy} onClick={() => clear.mutate()} className="text-destructive hover:text-destructive">
           <Trash2 className="mr-1.5 h-4 w-4" /> Clear cart
         </Button>
@@ -87,7 +92,7 @@ export default function CartView() {
       <div className="grid items-start gap-8 lg:grid-cols-[1fr_340px]">
         <div className="space-y-5">
           {groups.map((g) => (
-            <section key={g.store._id} className="overflow-hidden rounded-2xl border bg-card">
+            <section key={g.store._id} className="overflow-hidden rounded-3xl border bg-card shadow-sm">
               <header className="flex flex-wrap items-center justify-between gap-2 border-b bg-muted/50 px-4 py-3">
                 <p className="flex items-center gap-2 font-semibold"><Store className="h-4 w-4 text-primary" /> {g.store.name}</p>
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -138,7 +143,7 @@ export default function CartView() {
           ))}
         </div>
 
-        <aside className="rounded-2xl border bg-card p-5 lg:sticky lg:top-24">
+        <aside className="rounded-3xl border bg-card p-5 shadow-md lg:sticky lg:top-24">
           <h2 className="font-heading text-lg font-semibold">Order summary</h2>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
